@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+Mini-Storefront Project 🛒
 
-## Getting Started
+This project is a small, fully functional storefront application built with Next.js App Router and React, styled using Tailwind CSS. It demonstrates key React concepts, including state management, effects with cleanup, conditional rendering, and client/server component architecture.
 
-First, run the development server:
+⚙️ Setup and Execution
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Follow these steps to clone the repository and run the application locally.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+    Clone the Repository
+    Bash
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+git clone [YOUR_GITHUB_REPO_URL]
+cd mini-storefront
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Install Dependencies
+Bash
 
-## Learn More
+npm install
 
-To learn more about Next.js, take a look at the following resources:
+Run the Development Server
+Bash
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+    npm run dev
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+    View the Application
 
-## Deploy on Vercel
+    Open your browser and navigate to: http://localhost:3000
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+🧠 Project Architecture & Key Features
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+    Structure: All application code is housed in the src/ directory, with components located in src/app/components and the API route at src/app/api/products/route.js.
+
+    Data Flow: Catalog.jsx is the main Client Component, responsible for lifting all state (products, filters, cartItems) and managing data flow via props and callbacks.
+
+    Inventory Simulation: Product stock levels are simulated using a setInterval loop in Catalog.jsx with proper cleanup (clearInterval), randomly decrementing stock every 5 seconds.
+
+    Filtering: The CategoryFilter and PriceFilter are implemented as controlled components that update the central state in Catalog.jsx.
